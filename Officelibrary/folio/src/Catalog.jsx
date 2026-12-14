@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import './App.css'
 import { api } from './api'
 
 function Catalog() {
@@ -10,9 +11,12 @@ function Catalog() {
   const [category, setCategory] = useState('Все категории')
   const [availability, setAvailability] = useState('Все книги')
   const [showHelp, setShowHelp] = useState(false)
+
   const navigate = useNavigate()
 
-  const currentUser = JSON.parse(localStorage.getItem('folio_user') || 'null')
+  const currentUser = JSON.parse(
+    localStorage.getItem('folio_user') || 'null'
+  )
 
   const loadBooks = async () => {
     try {
@@ -29,7 +33,10 @@ function Catalog() {
     loadBooks()
   }, [])
 
-  const categories = ['Все категории', ...new Set(books.map(b => b.category).filter(Boolean))]
+  const categories = [
+    'Все категории',
+    ...new Set(books.map(b => b.category).filter(Boolean))
+  ]
 
   const filtered = books.filter(book => {
     const matchesSearch =
@@ -56,11 +63,16 @@ function Catalog() {
     const confirmed = window.confirm(
       `Подтвердить выдачу книги «${book.title}»?\nСрок выдачи — 21 день.`
     )
+
     if (!confirmed) return
 
     try {
       await api.borrowBook(currentUser.id, book.id, 21)
-      alert('Книга оформлена на вас! Посмотреть срок возврата можно в разделе «Библиотека».')
+
+      alert(
+        'Книга оформлена на вас! Посмотреть срок возврата можно в разделе «Библиотека».'
+      )
+
       setSelected(null)
       await loadBooks()
     } catch (err) {
@@ -69,45 +81,74 @@ function Catalog() {
   }
 
   return (
-    <div className="app">
-      <header className="header">
-        <Link className="logo" to="/">folio<span>.</span></Link>
-        <div className="header-center">КОРПОРАТИВНАЯ БИБЛИОТЕКА</div>
-        <nav>
+    <div className="catalog-page">
+
+      <header className="profile-header">
+        <Link className="profile-logo" to="/">
+          folio.
+        </Link>
+
+        <span className="profile-brand">
+          КОРПОРАТИВНАЯ БИБЛИОТЕКА
+        </span>
+
+        <nav className="profile-nav">
           <Link className="active" to="/">Каталог</Link>
           <Link to="/profile">Библиотека</Link>
           <Link to="/history">История</Link>
-          {currentUser?.role === 'admin' && <Link to="/admin">Управление</Link>}
+
+          {currentUser?.role === 'admin' && (
+            <Link to="/admin">Управление</Link>
+          )}
+
           <button
             type="button"
-            className="nav-help"
             onClick={() => setShowHelp(true)}
           >
             Помощь
           </button>
         </nav>
+
         {currentUser ? (
-          <Link to="/profile" className="user-button">{currentUser.name}</Link>
+          <Link to="/profile" className="catalog-user">
+            {currentUser.name}
+          </Link>
         ) : (
-          <Link to="/login" className="user-button">Войти</Link>
+          <Link to="/login" className="catalog-user">
+            Войти
+          </Link>
         )}
       </header>
 
-      <main className="main">
-        <div className="eyebrow">FOLIO / БИБЛИОТЕКА</div>
+      <main className="catalog-main">
 
-        <section className="intro">
-          <div>
-            <div className="small-label">КОРПОРАТИВНАЯ БИБЛИОТЕКА</div>
-            <h1>Каталог<span>.</span></h1>
-            <p>Книги для работы, новых идей и личного развития.</p>
+        <div className="catalog-eyebrow">
+          FOLIO / БИБЛИОТЕКА
+        </div>
+
+        <section className="catalog-intro">
+          <div className="small-label">
+            КОРПОРАТИВНАЯ БИБЛИОТЕКА
           </div>
-          <div className="date">28 НОЯБРЯ 2026</div>
+
+          <h1>
+            Каталог<span>.</span>
+          </h1>
+
+          <p>
+            Книги для работы, новых идей и личного развития.
+          </p>
+
+          <div className="catalog-date">
+            КОЛЛЕКЦИЯ FOLIO
+          </div>
         </section>
 
-        <section className="filters">
-          <div className="search-box">
+        <section className="catalog-filters">
+
+          <div className="catalog-search">
             <span>⌕</span>
+
             <input
               placeholder="Название книги или автор"
               value={search}
@@ -116,17 +157,19 @@ function Catalog() {
           </div>
 
           <select
-            className="filter-button"
+            className="catalog-select"
             value={category}
             onChange={e => setCategory(e.target.value)}
           >
             {categories.map(cat => (
-              <option key={cat} value={cat}>{cat}</option>
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
             ))}
           </select>
 
           <select
-            className="filter-button"
+            className="catalog-select"
             value={availability}
             onChange={e => setAvailability(e.target.value)}
           >
@@ -134,70 +177,144 @@ function Catalog() {
             <option>Доступна</option>
             <option>Выдана</option>
           </select>
+
         </section>
 
-        <div className="results-heading">
-          <span>РЕЗУЛЬТАТЫ ПОИСКА / {filtered.length}</span>
-          <span>КОЛЛЕКЦИЯ FOLIO</span>
+        <div className="catalog-results-heading">
+          <span>
+            РЕЗУЛЬТАТЫ ПОИСКА / {filtered.length}
+          </span>
+
+          <span>
+            КОЛЛЕКЦИЯ FOLIO
+          </span>
         </div>
 
         {loading ? (
-          <p>Загрузка каталога...</p>
+          <div className="catalog-message">
+            Загрузка каталога...
+          </div>
         ) : (
-          <div className="book-grid">
-            {filtered.map(book => (
-              <article className="book-card" key={book.id}>
-                <div className="book-cover" style={{ backgroundColor: book.color }}>
-                  <span>FOLIO</span>
-                  <div className="cover-title">{book.title}</div>
-                  <div className="cover-author">{book.author}</div>
-                  <div className="cover-bottom">LIBRARY EDITION · 2026</div>
-                </div>
+          <div className="catalog-table-wrapper">
 
-                <div className="book-info">
-                  <div className="book-category">{book.category}</div>
-                  <h2>{book.title}</h2>
-                  <p>{book.author}</p>
-                  <div className="book-bottom">
-                    <span>{book.code}</span>
-                    <span className={book.status === 'Доступна' ? 'available' : 'unavailable'}>
-                      {book.status}
-                    </span>
-                  </div>
-                  <button className="details-button" onClick={() => setSelected(book)}>
-                    Подробнее <span>↗</span>
-                  </button>
-                </div>
-              </article>
-            ))}
+            <table className="catalog-table">
+              <thead>
+                <tr>
+                  <th>КНИГА</th>
+                  <th>ГОД</th>
+                  <th>ЖАНР</th>
+                  <th>РЕЙТИНГ</th>
+                  <th>ИНВЕНТАРНЫЙ НОМЕР</th>
+                  <th>СТАТУС</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {filtered.map(book => (
+                  <tr key={book.id}>
+
+                    <td className="catalog-book">
+                      <strong>{book.title}</strong>
+                      <span>{book.author}</span>
+                    </td>
+
+                    <td>{book.year || '—'}</td>
+
+                    <td>{book.category}</td>
+
+                    <td className="catalog-rating">
+                      ★ {Number(book.rating).toFixed(1)}
+                    </td>
+
+                    <td className="catalog-inventory">
+                      {book.code}
+                    </td>
+
+                    <td>
+                      <span
+                        className={
+                          book.available
+                            ? 'catalog-status available'
+                            : 'catalog-status unavailable'
+                        }
+                      >
+                        {book.status}
+                      </span>
+                    </td>
+
+                    <td>
+                      <button
+                        type="button"
+                        className="catalog-details"
+                        onClick={() => setSelected(book)}
+                      >
+                        Подробнее ↗
+                      </button>
+                    </td>
+
+                  </tr>
+                ))}
+
+                {filtered.length === 0 && (
+                  <tr>
+                    <td colSpan="7" className="catalog-empty">
+                      <strong>Книги не найдены</strong>
+                      <p>
+                        Попробуйте изменить поисковый запрос
+                        или фильтры.
+                      </p>
+                    </td>
+                  </tr>
+                )}
+
+              </tbody>
+            </table>
+
           </div>
         )}
+
       </main>
 
-      <footer>
+      <footer className="profile-footer">
         <span>library@company.com</span>
-        <button
-          type="button"
-          className="footer-link-btn"
-          onClick={() => setShowHelp(true)}
-        >
+
+        <button onClick={() => setShowHelp(true)}>
           Правила выдачи ↗
         </button>
+
         <span>Конфиденциальность</span>
       </footer>
 
       {selected && (
-        <div className="overlay" onClick={() => setSelected(null)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
-            <button className="close" onClick={() => setSelected(null)}>×</button>
+        <div
+          className="overlay"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            className="modal"
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              className="close"
+              onClick={() => setSelected(null)}
+            >
+              ×
+            </button>
 
-            <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+            <div className="small-label">
+              FOLIO / БИБЛИОТЕКА
+            </div>
 
             <h2>{selected.title}</h2>
+
             <p>{selected.author}</p>
             <p>Инвентарный номер: {selected.code}</p>
             <p>Категория: {selected.category}</p>
-            {selected.description && <p>{selected.description}</p>}
+
+            {selected.description && (
+              <p>{selected.description}</p>
+            )}
 
             {selected.available ? (
               <button
@@ -223,13 +340,24 @@ function Catalog() {
       )}
 
       {showHelp && (
-        <div className="overlay" onClick={() => setShowHelp(false)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
-            <button className="close" onClick={() => setShowHelp(false)}>
+        <div
+          className="overlay"
+          onClick={() => setShowHelp(false)}
+        >
+          <div
+            className="modal"
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              className="close"
+              onClick={() => setShowHelp(false)}
+            >
               ×
             </button>
 
-            <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+            <div className="small-label">
+              FOLIO / БИБЛИОТЕКА
+            </div>
 
             <h2>Помощь и правила выдачи</h2>
 
@@ -247,8 +375,12 @@ function Catalog() {
           </div>
         </div>
       )}
+
     </div>
   )
 }
 
 export default Catalog
+
+
+

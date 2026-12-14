@@ -27,6 +27,7 @@ function Auth() {
 
     try {
       let user
+
       if (isRegister) {
         user = await api.register({
           name: name.trim(),
@@ -50,80 +51,138 @@ function Auth() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="logo">
-        folio<span>.</span>
-      </Link>
 
-      <div className="auth-card">
-        <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+      <header className="auth-header">
+        <Link to="/" className="auth-logo">
+          folio.
+        </Link>
 
-        <h1>
-          {isRegister ? 'Создать аккаунт' : 'Добро пожаловать'}
-          <span>.</span>
-        </h1>
+        <span className="auth-brand">
+          КОРПОРАТИВНАЯ БИБЛИОТЕКА
+        </span>
 
-        <p>
-          {isRegister
-            ? 'Зарегистрируйтесь в корпоративной библиотеке.'
-            : 'Войдите в корпоративную библиотеку (админ: admin@folio.ru / admin123, читатель: user@folio.ru / user123).'}
-        </p>
+        <nav className="auth-nav">
+          <Link to="/">Каталог</Link>
+          <Link to="/">Библиотека</Link>
+          <Link to="/">Помощь</Link>
+        </nav>
 
-        <form onSubmit={handleSubmit}>
-          {isRegister && (
-            <>
-              <label>Имя</label>
+        <button
+          className="auth-header-login"
+          onClick={() => setIsRegister(false)}
+        >
+          Уже есть аккаунт? <strong>Log in ↗</strong>
+        </button>
+      </header>
+
+      <main className="auth-main">
+
+        <section className="auth-visual">
+          <div className="auth-visual-title">
+            Хорошее начало,
+            
+
+            новая прочитанная
+            
+
+            книга
+          </div>
+
+          <div className="auth-visual-image">
+            <div className="auth-image-caption">
+              <span>A SPACE TO KEEP GROWING</span>
+              <span>HQ / LEVEL 02</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="auth-form-section">
+
+          <div className="auth-form-content">
+
+            <div className="auth-tabs">
+              <button
+                className={isRegister ? 'active' : ''}
+                onClick={() => setIsRegister(true)}
+                type="button"
+              >
+                Создать аккаунт
+              </button>
+
+              <button
+                className={!isRegister ? 'active' : ''}
+                onClick={() => setIsRegister(false)}
+                type="button"
+              >
+                Войти
+              </button>
+            </div>
+
+            <p className="auth-description">
+              {isRegister
+                ? 'Создайте аккаунт в корпоративной библиотеке.'
+                : 'Введите корпоративную почту и пароль.'}
+            </p>
+
+            <form className="auth-form" onSubmit={handleSubmit}>
+
+              {isRegister && (
+                <>
+                  <label>Имя</label>
+                  <input
+                    type="text"
+                    placeholder="Ваше имя"
+                    value={name}
+                    onChange={event => setName(event.target.value)}
+                  />
+
+                  <label>Отдел</label>
+                  <input
+                    type="text"
+                    placeholder="Например: Разработка"
+                    value={department}
+                    onChange={event => setDepartment(event.target.value)}
+                  />
+                </>
+              )}
+
+              <label>Почта</label>
               <input
-                type="text"
-                placeholder="Ваше имя"
-                value={name}
-                onChange={event => setName(event.target.value)}
+                type="email"
+                placeholder="alex.morgan@company.com"
+                value={email}
+                onChange={event => setEmail(event.target.value)}
               />
 
-              <label>Отдел</label>
+              <label>Пароль</label>
               <input
-                type="text"
-                placeholder="Например: Разработка"
-                value={department}
-                onChange={event => setDepartment(event.target.value)}
+                type="password"
+                placeholder="Введите пароль"
+                value={password}
+                onChange={event => setPassword(event.target.value)}
               />
-            </>
-          )}
 
-          <label>Корпоративная почта</label>
-          <input
-            type="email"
-            placeholder="name@company.com"
-            value={email}
-            onChange={event => setEmail(event.target.value)}
-          />
+              <button className="auth-submit" type="submit">
+                {isRegister ? 'Создать аккаунт' : 'Войти'}
+                <span>→</span>
+              </button>
 
-          <label>Пароль</label>
-          <input
-            type="password"
-            placeholder="Введите пароль"
-            value={password}
-            onChange={event => setPassword(event.target.value)}
-          />
+            </form>
 
-          <button type="submit">
-            {isRegister ? 'Зарегистрироваться ↗' : 'Войти в библиотеку ↗'}
-          </button>
-        </form>
+          </div>
 
-        <div className="auth-footer">
-          {isRegister ? 'Уже есть аккаунт?' : 'Нет аккаунта?'}
+        </section>
 
-          <button
-            type="button"
-            onClick={() => setIsRegister(!isRegister)}
-          >
-            {isRegister ? 'Войти' : 'Зарегистрироваться'}
-          </button>
-        </div>
-      </div>
+      </main>
+
+      <footer className="auth-bottom">
+        library@company.com
+      </footer>
+
     </div>
   )
 }
 
 export default Auth
+
 

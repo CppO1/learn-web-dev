@@ -1,0 +1,808 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f8f8f5;
+  color: #242720;
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e7e7e1;
+  background: #fff;
+}
+
+.logo {
+  font-family: 'Manrope', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #252820;
+}
+
+.logo span, h1 span {
+  color: #84947d;
+}
+
+.header-center, .small-label, .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.header nav {
+  display: flex;
+  gap: 30px;
+}
+
+.header nav a {
+  text-decoration: none;
+  font-size: 13px;
+  color: #777a72;
+}
+
+.header nav a.active {
+  color: #252820;
+  border-bottom: 2px solid #84947d;
+  padding-bottom: 8px;
+}
+
+.user-button {
+  border: 1px solid #e7e7e1;
+  background: transparent;
+  border-radius: 30px;
+  padding: 11px 18px;
+  font-size: 12px;
+}
+
+.main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 45px 35px 80px;
+}
+
+.eyebrow {
+  color: #92958b;
+  margin-bottom: 65px;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-bottom: 42px;
+  border-bottom: 1px solid #dedfd8;
+}
+
+.small-label {
+  color: #85897e;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 64px;
+  letter-spacing: -3px;
+  font-weight: 600;
+}
+
+.intro p {
+  color: #777a72;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.date {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #85897e;
+  padding-bottom: 8px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  padding: 30px 0;
+}
+
+.search-box {
+  height: 48px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e5e5de;
+  padding: 0 16px;
+}
+
+.search-box span {
+  font-size: 25px;
+  color: #85897e;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  background: transparent;
+}
+
+.filter-button {
+  background: white;
+  border: 1px solid #e5e5de;
+  padding: 0 20px;
+  font-size: 12px;
+  color: #44483f;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-top: 1px solid #dedfd8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #85897e;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.book-card {
+  background: #fff;
+  border: 1px solid #e9e9e3;
+  padding: 13px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #0000000c;
+}
+
+.book-cover {
+  height: 250px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  color: #30362f;
+}
+
+.book-cover > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.cover-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.cover-author {
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.cover-bottom {
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 30px;
+}
+
+.book-info {
+  padding: 18px 5px 5px;
+}
+
+.book-category {
+  font-size: 10px;
+  color: #84947d;
+  margin-bottom: 10px;
+}
+
+.book-info h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: 45px;
+}
+
+.book-info p {
+  font-size: 12px;
+  color: #85897e;
+  margin-top: 7px;
+}
+
+.book-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 9px;
+  color: #92958b;
+}
+
+.available {
+  color: #66836b;
+}
+
+.unavailable {
+  color: #b17a68;
+}
+
+.details-button {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e9e9e3;
+  background: white;
+  padding: 15px 0 5px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.empty {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty p {
+  margin-top: 12px;
+  color: #85897e;
+}
+
+footer {
+  border-top: 1px solid #e5e5de;
+  padding: 30px 7%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #85897e;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal {
+  position: relative;
+  background: #fff;
+  padding: 45px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.modal h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 27px;
+  margin: 25px 0 15px;
+}
+
+.modal p {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #777a72;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  border: none;
+  background: none;
+  font-size: 27px;
+}
+
+@media(max-width: 900px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header-center {
+    display: none;
+  }
+}
+
+@media(max-width: 600px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .main {
+    padding: 35px 20px;
+  }
+
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .search-box, .filter-button {
+    height: 48px;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+/* Авторизация */
+.auth-page {
+  min-height: 100vh;
+  padding: 45px 8%;
+  background: #f8f8f5;
+}
+
+.auth-card {
+  background: white;
+  border: 1px solid #e9e9e3;
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 55px;
+}
+
+.auth-card h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin: 25px 0 15px;
+}
+
+.auth-card > p {
+  color: #85897e;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  font-size: 12px;
+  margin: 18px 0 9px;
+}
+
+.auth-card input {
+  height: 48px;
+  border: 1px solid #e5e5de;
+  padding: 0 14px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #84947d;
+}
+
+.auth-card form button {
+  margin-top: 30px;
+  height: 50px;
+  background: #30372e;
+  color: white;
+  border: none;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #85897e;
+}
+
+/* Личный кабинет */
+
+.profile-section {
+  margin-top: 35px;
+}
+
+.profile-book {
+  display: grid;
+  grid-template-columns: 1fr 150px 120px;
+  gap: 20px;
+  align-items: center;
+  padding: 25px 15px;
+  border-bottom: 1px solid #e5e5de;
+}
+
+.profile-book h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+}
+
+.profile-book p,
+.book-date {
+  color: #85897e;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.overdue {
+  color: #b45e50;
+  font-size: 12px;
+}
+
+@media (max-width: 600px){
+  .auth-card {
+    padding: 30px 22px;
+    margin-top: 65px;
+  }
+
+  .profile-book {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+.nav-help {
+  border: none;
+  background: transparent;
+  color: #777a72;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nav-help:hover {
+  color: #252820;
+}
+.history-heading,
+.history-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 0.8fr 0.8fr 0.8fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.history-row {
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e5de;
+  font-size: 12px;
+}
+
+.history-row strong {
+  font-weight: 600;
+}
+
+.history-row p {
+  margin-top: 7px;
+  color: #85897e;
+  font-size: 11px;
+}
+
+.history-row > span {
+  color: #777a72;
+}
+
+.history-row .available {
+  color: #66836b;
+}
+
+@media (max-width: 800px) {
+  .history-heading {
+    display: none;
+  }
+
+  .history-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+}
+.admin-tabs {
+  display: flex;
+  gap: 35px;
+  padding: 25px 0;
+  border-bottom: 1px solid #dedfd8;
+}
+
+.admin-tabs a,
+.admin-tabs span {
+  text-decoration: none;
+  color: #85897e;
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+
+.admin-tabs .selected-tab {
+  color: #30372e;
+  border-bottom: 2px solid #84947d;
+}
+
+.admin-stats {
+  display: flex;
+  gap: 65px;
+  padding: 30px 0;
+}
+
+.admin-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-stats strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+}
+
+.admin-stats span {
+  color: #85897e;
+  font-size: 12px;
+}
+
+.admin-notice {
+  background: #f0eee6;
+  padding: 17px 20px;
+  margin-bottom: 25px;
+  font-size: 12px;
+  color: #777a72;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 0.7fr 0.8fr 1fr;
+  gap: 15px;
+  align-items: center;
+  padding: 23px 0;
+  border-bottom: 1px solid #e5e5de;
+  font-size: 12px;
+}
+
+.admin-row strong {
+  font-weight: 600;
+}
+
+.admin-row p {
+  margin-top: 7px;
+  color: #85897e;
+  font-size: 11px;
+}
+
+.admin-row > span {
+  color: #777a72;
+}
+
+.return-button {
+  background: transparent;
+  border: none;
+  color: #84947d;
+  text-align: left;
+  font-size: 11px;
+}
+
+.return-button:hover {
+  color: #30372e;
+}
+
+.filter-active {
+  background: #e5eadf;
+  border-color: #84947d;
+}
+
+@media (max-width: 850px) {
+  .admin-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .admin-stats {
+    gap: 35px;
+  }
+}
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.book-form label {
+  font-size: 12px;
+  color: #777a72;
+}
+
+.book-form input {
+  padding: 13px;
+  border: 1px solid #dedfd8;
+  background: #fafaf7;
+  outline: none;
+}
+
+.book-form input:focus {
+  border-color: #84947d;
+}
+
+.book-form button {
+  margin-top: 15px;
+}
+
+.admin-row .available {
+  color: #66836b;
+}
+/* === Правки выравнивания интерфейса === */
+
+/* 1. Выравнивание кнопки помощь */
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header nav a,
+.header nav .nav-help {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.header nav a.active {
+  border-bottom-color: #1a1a1a;
+}
+
+/* 2. Центрирование всех заголовков  */
+.main .eyebrow {
+  text-align: center;
+  width: 100%;
+}
+
+.main .intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.main .intro > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.main .intro h1 {
+  text-align: center;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  word-break: break-word;
+}
+
+.main .intro p {
+  text-align: center;
+  margin: 2px auto;
+}
+
+/* 3. Ровные колонки в таблице администрирования  */
+.results-heading.admin-grid-5,
+.admin-row.admin-grid-5 {
+  display: grid;
+  grid-template-columns: 2.2fr 1.2fr 1.1fr 1fr 130px;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.results-heading.admin-grid-5 span:last-child,
+.admin-row.admin-grid-5 > :last-child {
+  justify-self: end;
+  text-align: right;
+}
+
+/* 4. Мини-обложка книги в личном кабинете  */
+.profile-book {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto;
+  align-items: center;
+  gap: 40px;
+  text-align: left;
+
+}
+
+.mini-book-cover {
+  width: 64px;
+  height: 84px;
+  border-radius: 6px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1a1a1a;
+}
+
+.mini-book-cover span {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  font-weight: 600;
+}
+
+.mini-book-cover strong {
+  font-size: 9px;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 5. Кликабельная кнопка правила выдачи в футере */
+.footer-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+

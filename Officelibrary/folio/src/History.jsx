@@ -1,112 +1,197 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from './api'
+import './App.css'
 
 function History() {
   const [history, setHistory] = useState([])
   const [loading, setLoading] = useState(true)
   const [showHelp, setShowHelp] = useState(false)
 
-  const currentUser = JSON.parse(localStorage.getItem('folio_user') || 'null')
+  const currentUser = JSON.parse(
+    localStorage.getItem('folio_user') || 'null'
+  )
+
+  const isAdmin = currentUser?.role === 'admin'
 
   useEffect(() => {
-    const userId = currentUser?.role === 'admin' ? null : currentUser?.id
+    const userId = isAdmin ? null : currentUser?.id
+
     api.getLoans(userId)
-      .then(data => setHistory(data.filter(l => l.status === 'returned')))
-      .catch(console.error)
+      .then(data => {
+        setHistory(data.filter(item => item.status === 'returned'))
+      })
+      .catch(error => console.error(error))
       .finally(() => setLoading(false))
   }, [])
 
   return (
-    <div className="app">
-      <header className="header">
-        <Link className="logo" to="/">folio<span>.</span></Link>
-        <div className="header-center">КОРПОРАТИВНАЯ БИБЛИОТЕКА</div>
-        <nav>
+    <div className="history-page">
+
+      <header className="profile-header">
+        <Link className="profile-logo" to="/">folio.</Link>
+
+        <span className="profile-brand">
+          КОРПОРАТИВНАЯ БИБЛИОТЕКА
+        </span>
+
+        <nav className="profile-nav">
           <Link to="/">Каталог</Link>
           <Link to="/profile">Библиотека</Link>
           <Link className="active" to="/history">История</Link>
-          {currentUser?.role === 'admin' && <Link to="/admin">Управление</Link>}
-          <button
-            type="button"
-            className="nav-help"
-            onClick={() => setShowHelp(true)}
-          >
+
+          {isAdmin && <Link to="/admin">Управление</Link>}
+
+          <button onClick={() => setShowHelp(true)}>
             Помощь
           </button>
         </nav>
+
         {currentUser ? (
-          <Link to="/profile" className="user-button">{currentUser.name}</Link>
+          <Link to="/profile" className="history-user">
+            {currentUser.name}
+          </Link>
         ) : (
-          <Link to="/login" className="user-button">Войти</Link>
+          <Link to="/login" className="history-user">
+            Войти ↗
+          </Link>
         )}
       </header>
 
-      <main className="main">
-        <div className="eyebrow">FOLIO / БИБЛИОТЕКА</div>
+      <main className="history-main">
 
-        <section className="intro">
+        <div className="history-eyebrow">
+          FOLIO / БИБЛИОТЕКА
+        </div>
+
+        <section className="history-intro">
           <div>
             <div className="small-label">АРХИВ БИБЛИОТЕКИ</div>
-            <h1>История выдач<span>.</span></h1>
-            <p>Завершённые выдачи и возвращённые книги.</p>
+
+            <h1>История выдач</h1>
+
+            <p>
+              Завершённые выдачи и возвращённые книги.
+            </p>
+          </div>
+
+          <div className="history-total">
+            <strong>{history.length}</strong>
+            <span>ВОЗВРАЩЁННЫХ КНИГ</span>
           </div>
         </section>
 
-        <div className="results-heading history-heading">
-          <span>ЧИТАТЕЛЬ</span>
-          <span>КНИГА / ИНВ. НОМЕР</span>
-          <span>ВЫДАНО</span>
-          <span>ВОЗВРАЩЕНО</span>
-          <span>СТАТУС</span>
+        <div className="history-table-wrapper">
+          <table className="history-table">
+
+            <thead>
+              <tr>
+                {isAdmin && <th>ЧИТАТЕЛЬ</th>}
+                <th>КНИГА / ИНВ. НОМЕР</th>
+                <th>ВЫДАНО</th>
+                <th>ВОЗВРАЩЕНО</th>
+                <th>СТАТУС</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td
+                    colSpan={isAdmin ? 5 : 4}
+                    className="history-message"
+                  >
+                    Загрузка истории...
+                  </td>
+                </tr>
+              ) : history.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={isAdmin ? 5 : 4}
+                    className="history-message"
+                  >
+                    <strong>История возвратов пока пуста</strong>
+                    <p>
+                      Здесь появятся книги после их возвращения.
+                    </p>
+                  </td>
+                </tr>
+              ) : (
+                history.map(item => (
+                  <tr key={item.id}>
+
+                    {isAdmin && (
+                      <td className="history-reader">
+                        <strong>{item.user_name}</strong>
+                      </td>
+                    )}
+
+                    <td className="history-book">
+                      <strong>{item.book_title}</strong>
+                      <span>{item.book_inventory}</span>
+                    </td>
+
+                    <td>
+                      {new Date(item.taken_at).toLocaleDateString('ru-RU')}
+                    </td>
+
+                    <td>
+                      {item.returned_at
+                        ? new Date(item.returned_at).toLocaleDateString('ru-RU')
+                        : '—'}
+                    </td>
+
+                    <td>
+                      <span className="history-status">
+                        Возвращено
+                      </span>
+                    </td>
+
+                  </tr>
+                ))
+              )}
+            </tbody>
+
+          </table>
         </div>
 
-        {loading ? (
-          <p>Загрузка...</p>
-        ) : history.length === 0 ? (
-          <div className="empty">
-            <h2>История возвратов пока пуста</h2>
-          </div>
-        ) : (
-          history.map(item => (
-            <div className="history-row" key={item.id}>
-              <div>
-                <strong>{item.user_name}</strong>
-              </div>
+        <div className="history-bottom-note">
+          <span>АРХИВ ВЫДАЧ</span>
+          <span>Завершённые выдачи, новые сверху.</span>
+        </div>
 
-              <div>
-                <strong>{item.book_title}</strong>
-                <p>{item.book_inventory}</p>
-              </div>
-
-              <span>{new Date(item.taken_at).toLocaleDateString('ru-RU')}</span>
-              <span>{item.returned_at ? new Date(item.returned_at).toLocaleDateString('ru-RU') : '—'}</span>
-              <span className="available">Возвращено</span>
-            </div>
-          ))
-        )}
       </main>
 
-      <footer>
+      <footer className="profile-footer">
         <span>library@company.com</span>
-        <button
-          type="button"
-          className="footer-link-btn"
-          onClick={() => setShowHelp(true)}
-        >
+
+        <button onClick={() => setShowHelp(true)}>
           Правила выдачи ↗
         </button>
+
         <span>Конфиденциальность</span>
       </footer>
 
       {showHelp && (
-        <div className="overlay" onClick={() => setShowHelp(false)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
-            <button className="close" onClick={() => setShowHelp(false)}>
+        <div
+          className="overlay"
+          onClick={() => setShowHelp(false)}
+        >
+          <div
+            className="modal"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              className="close"
+              onClick={() => setShowHelp(false)}
+            >
               ×
             </button>
 
-            <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+            <div className="small-label">
+              FOLIO / БИБЛИОТЕКА
+            </div>
+
             <h2>Помощь и правила выдачи</h2>
 
             <p>Можно взять до 3 книг на 21 день.</p>
@@ -123,8 +208,12 @@ function History() {
           </div>
         </div>
       )}
+
     </div>
   )
 }
 
-export default History
+export default History 
+
+
+

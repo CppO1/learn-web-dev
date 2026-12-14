@@ -3,15 +3,26 @@ import { Link, useNavigate } from 'react-router-dom'
 import './App.css'
 import { api } from './api'
 
-const COVER_COLORS = ['#D9E4DC', '#E9DFD1', '#E5DCEB', '#E9E4D4', '#DCE3EB', '#EBE0DC']
+const COVER_COLORS = [
+  '#D9E4DC',
+  '#E9DFD1',
+  '#E5DCEB',
+  '#E9E4D4',
+  '#DCE3EB',
+  '#EBE0DC'
+]
 
 function Profile() {
   const navigate = useNavigate()
+
   const [myBooks, setMyBooks] = useState([])
+  const [allLoans, setAllLoans] = useState([])
   const [loading, setLoading] = useState(true)
   const [showHelp, setShowHelp] = useState(false)
 
-  const currentUser = JSON.parse(localStorage.getItem('folio_user') || 'null')
+  const currentUser = JSON.parse(
+    localStorage.getItem('folio_user') || 'null'
+  )
 
   useEffect(() => {
     if (!currentUser) {
@@ -21,7 +32,12 @@ function Profile() {
 
     api.getLoans(currentUser.id)
       .then(data => {
-        const active = data.filter(l => l.status === 'active')
+        setAllLoans(data)
+
+        const active = data.filter(
+          loan => loan.status === 'active'
+        )
+
         setMyBooks(active)
       })
       .catch(console.error)
@@ -37,117 +53,290 @@ function Profile() {
 
   if (!currentUser) return null
 
+  const returnedBooks = allLoans.filter(
+    loan => loan.status !== 'active'
+  ).length
+
+  const freeSlots = Math.max(0, 3 - myBooks.length)
+
+  const roleName =
+    currentUser.role === 'admin' ? 'Администратор' : 'Читатель'
+
   return (
-    <div className="app">
-      <header className="header">
-        <Link className="logo" to="/">
-          folio<span>.</span>
+    <div className="profile-page">
+
+      <header className="profile-header">
+        <Link className="profile-logo" to="/">
+          folio.
         </Link>
 
-        <div className="header-center">
+        <span className="profile-brand">
           КОРПОРАТИВНАЯ БИБЛИОТЕКА
-        </div>
+        </span>
 
-        <nav>
+        <nav className="profile-nav">
           <Link to="/">Каталог</Link>
           <Link className="active" to="/profile">Библиотека</Link>
           <Link to="/history">История</Link>
-          {currentUser.role === 'admin' && <Link to="/admin">Управление</Link>}
-          <button
-            type="button"
-            className="nav-help"
-            onClick={() => setShowHelp(true)}
-          >
+
+          {currentUser.role === 'admin' && (
+            <Link to="/admin">Управление</Link>
+          )}
+
+          <button onClick={() => setShowHelp(true)}>
             Помощь
           </button>
         </nav>
 
-        <button className="user-button" onClick={logout}>
-          Выйти
+        <button className="profile-logout-top" onClick={logout}>
+          Выйти ↗
         </button>
       </header>
 
-      <main className="main">
-        <div className="eyebrow">FOLIO / ЛИЧНЫЙ КАБИНЕТ</div>
+      <main className="profile-main">
 
-        <section className="intro">
+        <div className="profile-eyebrow">
+          ЛИЧНЫЙ КАБИНЕТ
+        </div>
+
+        <section className="profile-heading">
           <div>
-            <div className="small-label">МОЯ БИБЛИОТЕКА</div>
-            <h1>
-              Привет, {currentUser.name}<span>.</span>
-            </h1>
-            <p>{currentUser.email} · {currentUser.department}</p>
-            <p>История и текущие выдачи.</p>
+            <h1>Моя библиотека</h1>
+            <p>
+              Что вы читаете сейчас и что брали раньше.
+            </p>
           </div>
+
+          <Link to="/" className="profile-catalog-link">
+            Перейти в каталог ↗
+          </Link>
         </section>
 
-        <section className="profile-section">
-          <div className="results-heading">
-            <span>КНИГИ НА РУКАХ / {myBooks.length}</span>
-            <span>СРОК ВОЗВРАТА</span>
-          </div>
+        <div className="profile-layout">
 
-          {loading ? (
-            <p>Загрузка...</p>
-          ) : myBooks.length === 0 ? (
-            <div className="empty">
-              <h2>У вас пока нет взятых книг</h2>
+          <aside className="profile-sidebar">
+
+            <div className="profile-avatar">
+              {currentUser.name
+                ? currentUser.name
+                    .split(' ')
+                    .map(part => part[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase()
+                : 'FL'}
             </div>
-          ) : (
-            myBooks.map((loan, idx) => {
-              const isOverdue = new Date(loan.due_at) < new Date()
-              const coverColor = COVER_COLORS[idx % COVER_COLORS.length]
-              return (
-                <div className="profile-book" key={loan.id}>
-                  <div className="mini-book-cover" style={{ backgroundColor: coverColor }}>
-                    <span>FOLIO</span>
-                    <strong>{loan.book_title}</strong>
-                  </div>
 
-                  <div>
-                    <h2>{loan.book_title}</h2>
-                    <p>{loan.book_author} · {loan.book_inventory}</p>
-                  </div>
+            <h2>{currentUser.name}</h2>
 
-                  <div className={isOverdue ? 'overdue' : 'available'}>
-                    {isOverdue ? 'Просрочена' : 'На руках'}
-                  </div>
+            <p className="profile-email">
+              {currentUser.email}
+            </p>
 
-                  <div className="book-date">
-                    {new Date(loan.due_at).toLocaleDateString('ru-RU')}
-                  </div>
-                </div>
-              )
-            })
-          )}
-        </section>
+            <span className="profile-reader-status">
+              ● Активный читатель
+            </span>
+
+            <div className="profile-divider" />
+
+            <div className="profile-info">
+              <span>ОТДЕЛ</span>
+              <strong>{currentUser.department || 'Не указан'}</strong>
+            </div>
+
+            <div className="profile-info">
+              <span>РОЛЬ</span>
+              <strong>{roleName}</strong>
+            </div>
+
+            <button
+              className="profile-logout-button"
+              onClick={logout}
+            >
+              Выйти из аккаунта ↗
+            </button>
+
+            <div className="profile-info-card">
+              <div className="profile-info-icon">▤</div>
+
+              <strong>Ваши книги всегда под рукой.</strong>
+
+              <p>
+                Можно взять ещё {freeSlots} {freeSlots === 1 ? 'книгу' : 'книги'} на 21 день.
+              </p>
+
+              <button onClick={() => setShowHelp(true)}>
+                Правила выдачи ↗
+              </button>
+            </div>
+
+          </aside>
+
+          <section className="profile-content">
+
+            <div className="profile-stats">
+
+              <div className="profile-stat">
+                <strong>
+                  {String(myBooks.length).padStart(2, '0')}
+                </strong>
+                <span>ВЫДАНО</span>
+              </div>
+
+              <div className="profile-stat">
+                <strong>
+                  {String(returnedBooks).padStart(2, '0')}
+                </strong>
+                <span>ВОЗВРАЩЕНО</span>
+              </div>
+
+              <div className="profile-stat">
+                <strong>
+                  {String(freeSlots).padStart(2, '0')}
+                </strong>
+                <span>СВОБОДНЫЙ СЛОТ</span>
+              </div>
+
+            </div>
+
+            <div className="profile-books-heading">
+              <h2>Текущие выдачи</h2>
+
+              <Link to="/">
+                Каталог ↗
+              </Link>
+            </div>
+
+            {loading ? (
+              <div className="profile-empty">
+                Загрузка выдач...
+              </div>
+            ) : myBooks.length === 0 ? (
+              <div className="profile-empty">
+                <h3>Пока нет активных выдач</h3>
+                <p>
+                  Выберите книгу в каталоге, чтобы оформить выдачу.
+                </p>
+                <Link to="/">
+                  Перейти в каталог ↗
+                </Link>
+              </div>
+            ) : (
+              <div className="profile-books-list">
+
+                {myBooks.map((loan, idx) => {
+                  const isOverdue =
+                    new Date(loan.due_at) < new Date()
+
+                  const coverColor =
+                    COVER_COLORS[idx % COVER_COLORS.length]
+
+                  return (
+                    <article
+                      className="profile-book-card"
+                      key={loan.id}
+                    >
+
+                      <div className="profile-book-top">
+
+                        <div
+                          className="profile-book-cover"
+                          style={{ backgroundColor: coverColor }}
+                        >
+                          <span>FOLIO</span>
+                          <strong>{loan.book_title}</strong>
+                        </div>
+
+                        <div className="profile-book-details">
+                          <h3>{loan.book_title}</h3>
+
+                          <p>{loan.book_author}</p>
+
+                          <span>
+                            {loan.book_inventory}
+                          </span>
+                        </div>
+
+                        <div className={
+                          isOverdue
+                            ? 'profile-book-status overdue'
+                            : 'profile-book-status'
+                        }>
+                          {isOverdue ? 'Просрочена' : 'На руках'}
+                        </div>
+
+                      </div>
+
+                      <div className="profile-book-bottom">
+
+                        <div>
+                          <span>СТАТУС ВЫДАЧИ</span>
+                          <strong>
+                            {isOverdue ? 'Срок истёк' : 'Активная выдача'}
+                          </strong>
+                        </div>
+
+                        <div className="profile-due-date">
+                          <span>СРОК ВОЗВРАТА</span>
+                          <strong>
+                            {new Date(loan.due_at).toLocaleDateString('ru-RU')}
+                          </strong>
+                        </div>
+
+                      </div>
+
+                    </article>
+                  )
+                })}
+
+              </div>
+            )}
+
+          </section>
+
+        </div>
+
       </main>
 
-      <footer>
+      <footer className="profile-footer">
         <span>library@company.com</span>
-        <button
-          type="button"
-          className="footer-link-btn"
-          onClick={() => setShowHelp(true)}
-        >
+
+        <button onClick={() => setShowHelp(true)}>
           Правила выдачи ↗
         </button>
+
         <span>Конфиденциальность</span>
       </footer>
 
       {showHelp && (
-        <div className="overlay" onClick={() => setShowHelp(false)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
-            <button className="close" onClick={() => setShowHelp(false)}>
+        <div
+          className="overlay"
+          onClick={() => setShowHelp(false)}
+        >
+          <div
+            className="modal"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              className="close"
+              onClick={() => setShowHelp(false)}
+            >
               ×
             </button>
 
-            <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+            <div className="small-label">
+              FOLIO / БИБЛИОТЕКА
+            </div>
+
             <h2>Помощь и правила выдачи</h2>
 
             <p>Можно взять до 3 книг на 21 день.</p>
-            <p>Продление доступно один раз, если книгу никто не ждёт.</p>
-            <p>Возврат принимает библиотекарь или оформляется в личном кабинете.</p>
+            <p>
+              Продление доступно один раз, если книгу никто не ждёт.
+            </p>
+            <p>
+              Возврат принимает библиотекарь или оформляется в личном кабинете.
+            </p>
             <p>Вопросы: library@company.com</p>
 
             <button
@@ -159,8 +348,11 @@ function Profile() {
           </div>
         </div>
       )}
+
     </div>
   )
 }
 
 export default Profile
+
+

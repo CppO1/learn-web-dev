@@ -15,39 +15,54 @@ function AdminReaders() {
   }, [])
 
   const filteredReaders = readers.filter(reader =>
-    `${reader.name} ${reader.email} ${reader.department}`
+    `${reader.name} ${reader.email} ${reader.department || ''}`
       .toLowerCase()
       .includes(search.toLowerCase())
   )
 
+  const adminCount = readers.filter(
+    reader => reader.role === 'admin'
+  ).length
+
   return (
-    <div className="app">
-      <header className="header">
-        <Link className="logo" to="/">folio<span>.</span></Link>
-        <div className="header-center">КОРПОРАТИВНАЯ БИБЛИОТЕКА</div>
-        <nav>
+    <div className="admin-page">
+      <header className="profile-header">
+        <Link className="profile-logo" to="/">folio.</Link>
+
+        <span className="profile-brand">
+          КОРПОРАТИВНАЯ БИБЛИОТЕКА
+        </span>
+
+        <nav className="profile-nav">
           <Link to="/">Каталог</Link>
           <Link to="/profile">Библиотека</Link>
           <Link to="/history">История</Link>
           <Link className="active" to="/admin">Управление</Link>
+
           <button
             type="button"
-            className="nav-help"
             onClick={() => setShowHelp(true)}
           >
             Помощь
           </button>
         </nav>
-        <span className="user-button">Администратор</span>
+
+        <span className="admin-user">Администратор</span>
       </header>
 
-      <main className="main">
-        <div className="eyebrow">FOLIO / УПРАВЛЕНИЕ</div>
+      <main className="admin-main">
+        <div className="admin-eyebrow">
+          FOLIO / УПРАВЛЕНИЕ
+        </div>
 
-        <section className="intro">
+        <section className="admin-intro">
           <div>
-            <div className="small-label">УПРАВЛЕНИЕ БИБЛИОТЕКОЙ</div>
+            <div className="small-label">
+              УПРАВЛЕНИЕ БИБЛИОТЕКОЙ
+            </div>
+
             <h1>Читатели<span>.</span></h1>
+
             <p>Зарегистрированные сотрудники компании.</p>
           </div>
         </section>
@@ -58,65 +73,136 @@ function AdminReaders() {
           <span className="selected-tab">Читатели</span>
         </div>
 
-        <section className="filters">
-          <div className="search-box">
-            <span>⌕</span>
-            <input
-              type="text"
-              placeholder="Поиск по имени, почте или отделу"
-              value={search}
-              onChange={event => setSearch(event.target.value)}
-            />
+        <section className="admin-stats">
+          <div className="admin-stat-card">
+            <span>ВСЕ ЧИТАТЕЛИ</span>
+            <strong>{readers.length}</strong>
+            <p>Зарегистрированные сотрудники</p>
+          </div>
+
+          <div className="admin-stat-card">
+            <span>АДМИНИСТРАТОРЫ</span>
+            <strong>{adminCount}</strong>
+            <p>Пользователи с правами управления</p>
           </div>
         </section>
 
-        <div className="results-heading admin-grid-5">
-          <span>СОТРУДНИК</span>
-          <span>ПОЧТА</span>
-          <span>ОТДЕЛ</span>
-          <span>РОЛЬ</span>
-          <span>НА РУКАХ</span>
-        </div>
-
-        {filteredReaders.map(reader => (
-          <div className="admin-row admin-grid-5" key={reader.id}>
+        <section className="admin-content">
+          <div className="admin-section-heading">
             <div>
-              <strong>{reader.name}</strong>
-            </div>
-            <span>{reader.email}</span>
-            <span>{reader.department}</span>
-            <span>{reader.role === 'admin' ? 'Администратор' : 'Читатель'}</span>
-            <span className="available">{reader.active_loans_count} кн.</span>
-          </div>
-        ))}
+              <div className="small-label">
+                БАЗА ПОЛЬЗОВАТЕЛЕЙ
+              </div>
 
-        {filteredReaders.length === 0 && (
-          <div className="empty">
-            <h2>Читатели не найдены</h2>
+              <h2>Список читателей</h2>
+            </div>
+
+            <span className="admin-record-count">
+              {filteredReaders.length} ЗАПИСЕЙ
+            </span>
           </div>
-        )}
+
+          <div className="admin-filters">
+            <div className="admin-search">
+              <span>⌕</span>
+
+              <input
+                type="text"
+                placeholder="Поиск по имени, почте или отделу"
+                value={search}
+                onChange={event => setSearch(event.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="admin-table-wrapper">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>СОТРУДНИК</th>
+                  <th>ЭЛЕКТРОННАЯ ПОЧТА</th>
+                  <th>ОТДЕЛ</th>
+                  <th>РОЛЬ</th>
+                  <th>НА РУКАХ</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {filteredReaders.map(reader => (
+                  <tr key={reader.id}>
+                    <td className="admin-reader-cell">
+                      <strong>{reader.name}</strong>
+                    </td>
+
+                    <td>{reader.email}</td>
+
+                    <td>{reader.department || '—'}</td>
+
+                    <td>
+                      <span className={`reader-role ${reader.role === 'admin' ? 'reader-role-admin' : ''}`}>
+                        {reader.role === 'admin' ? 'Администратор' : 'Читатель'}
+                      </span>
+                    </td>
+
+                    <td>
+                      <span className="reader-loans">
+                        {reader.active_loans_count ?? 0} кн.
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+
+                {filteredReaders.length === 0 && (
+                  <tr>
+                    <td colSpan="5">
+                      <div className="admin-empty">
+                        <strong>Читатели не найдены</strong>
+                        <p>Попробуйте изменить поисковый запрос.</p>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="admin-bottom-note">
+            <span>FOLIO / БАЗА ЧИТАТЕЛЕЙ</span>
+            <span>Зарегистрированные сотрудники компании</span>
+          </div>
+        </section>
       </main>
 
-      <footer>
+      <footer className="profile-footer">
         <span>library@company.com</span>
-        <button
-          type="button"
-          className="footer-link-btn"
-          onClick={() => setShowHelp(true)}
-        >
+
+        <button onClick={() => setShowHelp(true)}>
           Правила выдачи ↗
         </button>
+
         <span>Конфиденциальность</span>
       </footer>
 
       {showHelp && (
-        <div className="overlay" onClick={() => setShowHelp(false)}>
-          <div className="modal" onClick={e => e.stopPropagation()}>
-            <button className="close" onClick={() => setShowHelp(false)}>
+        <div
+          className="overlay"
+          onClick={() => setShowHelp(false)}
+        >
+          <div
+            className="modal"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              className="close"
+              onClick={() => setShowHelp(false)}
+            >
               ×
             </button>
 
-            <div className="small-label">FOLIO / БИБЛИОТЕКА</div>
+            <div className="small-label">
+              FOLIO / БИБЛИОТЕКА
+            </div>
+
             <h2>Помощь и правила выдачи</h2>
 
             <p>Можно взять до 3 книг на 21 день.</p>
@@ -138,3 +224,6 @@ function AdminReaders() {
 }
 
 export default AdminReaders
+
+
+
