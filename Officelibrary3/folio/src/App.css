@@ -1,0 +1,1413 @@
+
+
+.catalog-page,
+.profile-page,
+.history-page,
+.admin-page,
+.auth-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #171717;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Шапка */
+.profile-header,
+.auth-header {
+  height: 68px;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  background: #ffffff;
+  gap: 18px;
+}
+
+.profile-logo,
+.auth-logo {
+  color: #171717;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.profile-brand,
+.auth-brand {
+  color: #8e8e8e;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-left: 1px solid #e5e5e5;
+  padding-left: 16px;
+}
+
+.profile-nav,
+.auth-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.profile-nav a,
+.profile-nav button,
+.auth-nav a {
+  color: #666666;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  padding: 22px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease;
+}
+
+.profile-nav a:hover,
+.profile-nav button:hover,
+.auth-nav a:hover {
+  color: #171717;
+}
+
+.profile-nav a.active {
+  color: #171717;
+  font-weight: 500;
+  border-bottom-color: #171717;
+}
+
+.catalog-user,
+.history-user,
+.profile-logout-top,
+.admin-user,
+.auth-header-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #171717;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  font-size: 11px;
+  color: #171717;
+}
+
+/* Основной контейнер */
+.catalog-main,
+.profile-main,
+.history-main,
+.admin-main {
+  width: 91%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+  flex: 1;
+}
+
+/* Заголовки страниц */
+.small-label,
+.catalog-eyebrow,
+.profile-eyebrow,
+.history-eyebrow,
+.admin-eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #8e8e8e;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.catalog-intro,
+.profile-heading,
+.history-intro,
+.admin-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.catalog-intro h1,
+.profile-heading h1,
+.history-intro h1,
+.admin-intro h1 {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  color: #171717;
+  margin: 0;
+}
+
+.catalog-intro h1 span,
+.admin-intro h1 span {
+  display: none;
+}
+
+.catalog-intro p,
+.profile-heading p,
+.history-intro p,
+.admin-intro p {
+  color: #777777;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.catalog-date {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8e8e8e;
+  white-space: nowrap;
+}
+
+/* Кнопки */
+.btn-primary,
+.filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 20px;
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover,
+.filter-button:hover {
+  background: #333333;
+  border-color: #333333;
+}
+
+.btn-secondary,
+.admin-filter-button,
+.admin-return-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #d4d4d4;
+  font-size: 11px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover,
+.admin-filter-button:hover,
+.admin-return-button:hover {
+  border-color: #171717;
+  background: #fafafa;
+}
+
+.admin-filter-button.filter-active {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+/* Вкладки в админке */
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 28px;
+}
+
+.admin-tabs a,
+.admin-tabs .selected-tab {
+  text-decoration: none;
+  font-size: 13px;
+  color: #777777;
+  padding-bottom: 14px;
+  border-bottom: 2px solid transparent;
+}
+
+.admin-tabs a:hover {
+  color: #171717;
+}
+
+.admin-tabs .selected-tab {
+  color: #171717;
+  font-weight: 500;
+  border-bottom-color: #171717;
+}
+
+/* Статистика — серый блок */
+.admin-stats,
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  background: #f5f5f5;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  gap: 0;
+}
+
+.admin-stat-card,
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 24px;
+  border-right: 1px solid #e0e0e0;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+}
+
+.admin-stat-card:first-child,
+.profile-stat:first-child {
+  padding-left: 0;
+}
+
+.admin-stat-card:last-child,
+.profile-stat:last-child {
+  border-right: none;
+}
+
+.admin-stat-card strong,
+.profile-stat strong {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 400;
+  color: #171717;
+  line-height: 1.1;
+}
+
+.admin-stat-card > span,
+.profile-stat span {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8e8e8e;
+  order: 2;
+}
+
+.admin-stat-card p {
+  display: none;
+}
+
+/* Фильтры и поиск */
+.catalog-filters,
+.admin-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.catalog-search,
+.admin-search {
+  flex: 1;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+}
+
+.catalog-search:focus-within,
+.admin-search:focus-within {
+  border-color: #171717;
+}
+
+.catalog-search span,
+.admin-search span {
+  font-size: 16px;
+  color: #8e8e8e;
+}
+
+.catalog-search input,
+.admin-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #171717;
+}
+
+.catalog-select {
+  height: 42px;
+  min-width: 170px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  font-size: 12px;
+  color: #171717;
+  outline: none;
+}
+
+.catalog-results-heading,
+.admin-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8e8e8e;
+}
+
+.admin-section-heading h2 {
+  font-size: 20px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.3px;
+  color: #171717;
+}
+
+/* Таблицы: каталог, админка, история */
+.catalog-table-wrapper,
+.admin-table-wrapper,
+.history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #e5e5e5;
+}
+
+.catalog-table,
+.admin-table,
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: #ffffff;
+}
+
+.catalog-table th,
+.admin-table th,
+.history-table th {
+  padding: 14px 16px;
+  background: #f5f5f5;
+  color: #777777;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: nowrap;
+}
+
+.catalog-table td,
+.admin-table td,
+.history-table td {
+  padding: 18px 16px;
+  font-size: 13px;
+  color: #333333;
+  border-bottom: 1px solid #efefef;
+  vertical-align: middle;
+}
+
+.catalog-table tbody tr:hover,
+.admin-table tbody tr:hover,
+.history-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.catalog-book strong,
+.admin-book-cell strong,
+.admin-reader-cell strong,
+.history-book strong,
+.history-reader strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #171717;
+}
+
+.catalog-book span,
+.admin-book-cell span,
+.admin-book-cell p,
+.history-book span {
+  display: block;
+  font-size: 11px;
+  color: #8e8e8e;
+  margin-top: 3px;
+}
+
+.catalog-rating {
+  color: #171717;
+  font-weight: 500;
+}
+
+.catalog-inventory {
+  font-size: 12px;
+  color: #777777;
+}
+
+/* Статусы-бейджи */
+.catalog-status,
+.admin-status,
+.history-status,
+.reader-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.catalog-status::before,
+.admin-status::before,
+.history-status::before,
+.reader-role::before {
+  content: '•';
+  font-size: 12px;
+}
+
+/* Чёрный бейдж: доступно и просрочено */
+.catalog-status.available,
+.admin-status.status-active,
+.admin-status.status-overdue {
+  background: #171717;
+  color: #ffffff;
+}
+
+/* Светлый бейдж: выдано и возвращено */
+.catalog-status.unavailable,
+.history-status,
+.reader-role {
+  background: #f2f2f2;
+  color: #444444;
+  border: 1px solid #e5e5e5;
+}
+
+.catalog-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
+  color: #171717;
+  font-size: 11px;
+}
+
+.catalog-details:hover {
+  border-color: #171717;
+}
+
+/* Профиль */
+.profile-catalog-link {
+  font-size: 12px;
+  color: #171717;
+  text-decoration: none;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  background: #171717;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.profile-sidebar h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #171717;
+  margin-bottom: 4px;
+}
+
+.profile-email {
+  font-size: 12px;
+  color: #777777;
+  margin-bottom: 12px;
+}
+
+.profile-reader-status {
+  display: inline-block;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  padding: 5px 10px;
+  font-size: 10px;
+  color: #171717;
+}
+
+.profile-divider {
+  width: 100%;
+  height: 1px;
+  background: #e5e5e5;
+  margin: 20px 0;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.profile-info span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8e8e8e;
+}
+
+.profile-info strong {
+  font-size: 13px;
+  font-weight: 400;
+  color: #171717;
+}
+
+.profile-logout-button {
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #171717;
+  font-size: 11px;
+}
+
+.profile-logout-button:hover {
+  border-color: #171717;
+}
+
+.profile-info-card {
+  width: 100%;
+  background: #f5f5f5;
+  padding: 18px;
+  margin-top: 24px;
+}
+
+.profile-info-icon {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.profile-info-card strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.profile-info-card p {
+  font-size: 11px;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.profile-info-card button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 11px;
+  text-decoration: underline;
+  color: #171717;
+}
+
+.profile-books-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.profile-books-heading h2 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.profile-books-heading a {
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.profile-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-book-card {
+  border: 1px solid #e5e5e5;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.profile-book-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 16px;
+}
+
+.profile-book-cover {
+  width: 72px;
+  height: 92px;
+  flex-shrink: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #171717;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.profile-book-cover span {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.profile-book-cover strong {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.profile-book-details {
+  flex: 1;
+  text-align: left;
+}
+
+.profile-book-details h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.profile-book-details p {
+  font-size: 12px;
+  color: #666666;
+  margin-bottom: 6px;
+}
+
+.profile-book-details > span {
+  font-size: 10px;
+  color: #8e8e8e;
+}
+
+.profile-book-status {
+  padding: 5px 10px;
+  font-size: 10px;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  color: #171717;
+}
+
+.profile-book-status.overdue {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.profile-book-bottom {
+  border-top: 1px solid #efefef;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile-book-bottom div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-book-bottom span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #8e8e8e;
+}
+
+.profile-book-bottom strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.profile-due-date {
+  text-align: right;
+}
+
+/* Авторизация */
+.auth-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 44.5% 55.5%;
+}
+
+.auth-visual {
+  display: flex;
+  flex-direction: column;
+  background: #171717;
+  color: #ffffff;
+}
+
+.auth-visual-title {
+  padding: 48px 10%;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.25;
+  font-weight: 400;
+  text-align: left;
+}
+
+.auth-visual-image {
+  flex: 1;
+  min-height: 360px;
+  position: relative;
+  background-image: url('./assets/hero.png');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+}
+
+.auth-image-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.auth-form-section {
+  display: flex;
+  justify-content: center;
+  padding: 48px 9%;
+}
+
+.auth-form-content {
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 16px;
+}
+
+.auth-tabs button {
+  border: none;
+  background: none;
+  color: #8e8e8e;
+  font-size: 13px;
+  padding: 0;
+}
+
+.auth-tabs button.active {
+  color: #171717;
+  font-weight: 600;
+}
+
+.auth-description {
+  margin: 24px 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #171717;
+  text-align: left;
+}
+
+.auth-form input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+  color: #171717;
+  font-size: 13px;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #171717;
+}
+
+.auth-submit {
+  height: 44px;
+  margin-top: 28px;
+  border: none;
+  background: #171717;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.auth-submit:hover {
+  background: #333333;
+}
+
+/* Подвал и модалки */
+.profile-footer,
+.auth-bottom {
+  min-height: 52px;
+  border-top: 1px solid #e5e5e5;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: #8e8e8e;
+  font-size: 11px;
+  background: #ffffff;
+}
+
+.profile-footer button {
+  background: none;
+  border: none;
+  color: #666666;
+  font-size: 11px;
+}
+
+.admin-bottom-note,
+.history-bottom-note {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #8e8e8e;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  background: #ffffff;
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.modal h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 12px 0 16px;
+}
+
+.modal p {
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  color: #666666;
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.book-form label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #171717;
+}
+
+.book-form input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d4d4d4;
+  background: #ffffff;
+}
+
+.catalog-empty,
+.admin-empty,
+.profile-empty,
+.history-message {
+  padding: 64px 20px !important;
+  text-align: center !important;
+}
+
+.catalog-empty strong,
+.admin-empty strong,
+.profile-empty h3,
+.history-message strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 400;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 850px) {
+  .profile-layout,
+  .auth-main {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-filters,
+  .admin-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-stats,
+  .profile-stats {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .admin-stat-card,
+  .profile-stat {
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 12px;
+  }
+}
+/* Фикс кнопки, ограничений и цветов */
+
+/* 1. Обрезка длинного текста на мини-обложке */
+.profile-book-cover {
+  overflow: hidden;
+  padding: 8px;
+}
+
+.profile-book-cover strong {
+  font-size: 9px;
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 2. Аккуратные кнопки  */
+.modal .details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  margin-top: 16px;
+  margin-right: 12px;
+  background: #171717;
+  color: #ffffff;
+  border: 1px solid #171717;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.modal .details-button:hover {
+  background: #333333;
+}
+
+/* Кнопка Отмена   и Закрыть  */
+.modal .filter-button {
+  height: 40px;
+  padding: 0 20px;
+  margin-top: 16px;
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #d4d4d4;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.modal .filter-button:hover {
+  border-color: #171717;
+  background: #fafafa;
+}
+
+/* В форме добавления книги кнопка сабмита остаётся чёрной */
+.modal .book-form .filter-button {
+  width: 100%;
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.modal .book-form .filter-button:hover {
+  background: #333333;
+}
+/* ФОРМА ПОДООБНЕЕ КНИГИ */
+
+.book-detail-main {
+  width: 91%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 0 80px;
+  flex: 1;
+}
+
+.book-breadcrumbs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 40px;
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+.book-breadcrumbs-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.book-breadcrumbs-left a {
+  text-decoration: none;
+  color: #666666;
+}
+
+.book-breadcrumbs-left a:hover,
+.book-breadcrumbs-left strong {
+  color: #171717;
+  font-weight: 500;
+}
+
+.book-catalog-number {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.book-detail-hero {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 310px;
+  gap: 48px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid #e5e5e5;
+  align-items: start;
+}
+
+.book-large-cover {
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  padding: 28px 24px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-large-cover-header h2 {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.book-large-cover-header span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #8e8e8e;
+}
+
+.book-cover-art {
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+}
+
+.book-large-cover-footer {
+  font-size: 11px;
+  color: #666666;
+}
+
+.book-physical-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+.book-info-column h1 {
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin: 8px 0 12px;
+}
+
+.book-subtitle {
+  font-size: 18px;
+  color: #777777;
+  margin-bottom: 8px;
+}
+
+.book-author-name {
+  font-size: 13px;
+  color: #171717;
+  margin-bottom: 18px;
+}
+
+.book-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #efefef;
+  margin-bottom: 24px;
+}
+
+.book-rating-row span {
+  color: #8e8e8e;
+}
+
+.book-short-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #444444;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #efefef;
+  margin-bottom: 24px;
+}
+
+.book-specs-grid {
+  display: flex;
+  gap: 48px;
+}
+
+.book-specs-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.book-specs-grid span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #8e8e8e;
+}
+
+.book-specs-grid strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.book-action-card {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+}
+
+.book-availability-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.book-availability-badge.available {
+  background: #171717;
+  color: #ffffff;
+}
+
+.book-availability-badge.unavailable {
+  background: #eeeeee;
+  color: #666666;
+}
+
+.book-copies-counter {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.book-copies-counter span {
+  color: #a3a3a3;
+}
+
+.book-copies-sub {
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+.book-action-divider {
+  height: 1px;
+  background: #e5e5e5;
+  margin: 20px 0;
+}
+
+.book-action-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #444444;
+  margin-bottom: 20px;
+}
+
+.book-borrow-btn {
+  width: 100%;
+  height: 44px;
+  margin-bottom: 14px;
+}
+
+.book-action-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8e8e8e;
+}
+
+.book-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 48px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.book-about-grid h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 8px 0 18px;
+}
+
+.book-about-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #555555;
+}
+
+.book-takeaways-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-takeaways-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.book-copies-section {
+  padding-top: 44px;
+}
+
+.book-copies-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.book-copies-header h2 {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.book-copies-header span {
+  font-size: 11px;
+  color: #8e8e8e;
+}
+
+@media (max-width: 960px) {
+  .book-detail-hero,
+  .book-about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+

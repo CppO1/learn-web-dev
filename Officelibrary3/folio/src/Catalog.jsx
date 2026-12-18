@@ -244,13 +244,13 @@ function Catalog() {
                     </td>
 
                     <td>
-                      <button
-                        type="button"
+                      <Link
+                        to={`/book/${book.id}`}
                         className="catalog-details"
-                        onClick={() => setSelected(book)}
+                        style={{ textDecoration: 'none' }}
                       >
                         Подробнее ↗
-                      </button>
+                      </Link>
                     </td>
 
                   </tr>
